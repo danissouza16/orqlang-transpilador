@@ -1,0 +1,6 @@
+INICIO
+PARALELO
+    SERVICO buscar_preco(10) -> resultado
+    SERVICO verificar_estoque(10) -> resultado
+FIM
+FIM
