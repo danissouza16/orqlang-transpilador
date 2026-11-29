@@ -1,0 +1,11 @@
+# servico sem retorno e operadores logicos
+INICIO
+SERVICO registrar_log("inicio")
+SERVICO usuario_ativo(2) -> ativo
+SE NAO ativo E 1 < 2 ENTAO
+    IMPRIMIR "Usuario inativo"
+FIM
+SERVICO carregar_valores("b") -> v
+SERVICO somar_valores(v) -> s
+IMPRIMIR s / 3
+FIM

@@ -1,0 +1,12 @@
+# expressoes e precedencia
+INICIO
+IMPRIMIR 2 + 3 * 4
+IMPRIMIR (2 + 3) * 4
+IMPRIMIR 10 - 3 - 2
+IMPRIMIR -5 + 8
+IMPRIMIR -2 * 3
+IMPRIMIR 5 / 2
+VAR x = 7
+IMPRIMIR x >= 7
+IMPRIMIR (x < 10) == VERDADEIRO
+FIM

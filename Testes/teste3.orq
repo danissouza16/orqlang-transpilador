@@ -1,0 +1,20 @@
+# SE aninhado e REPITA
+INICIO
+VAR nota = 7.5
+SE nota >= 5 ENTAO
+    SE nota >= 9 ENTAO
+        IMPRIMIR "Excelente"
+    SENAO
+        IMPRIMIR "Aprovado"
+    FIM
+SENAO
+    IMPRIMIR "Reprovado"
+FIM
+VAR n = 2
+REPITA n VEZES
+    VAR n = n + 1
+    REPITA 2 VEZES
+        IMPRIMIR n
+    FIM
+FIM
+FIM

@@ -1,0 +1,14 @@
+# exemplo do enunciado
+INICIO
+VAR usuario = 1
+VAR quantidade = 2
+SERVICO buscar_usuario(usuario) -> nome
+SERVICO buscar_preco(10) -> preco
+SERVICO calcular_total(preco, quantidade) -> total
+SE total >= 150 ENTAO
+    SERVICO aplicar_desconto(total, 10) -> final
+    IMPRIMIR final
+SENAO
+    IMPRIMIR total
+FIM
+FIM

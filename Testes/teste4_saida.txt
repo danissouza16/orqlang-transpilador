@@ -1,0 +1,3 @@
+LOG: inicio
+Usuario inativo
+20.0
