@@ -44,6 +44,9 @@ char* indenta(char *bloco) {
     return res;
 }
 
+// codigo Python do programa inteiro (so e preenchido se nao houver erro)
+char *codigo = NULL;
+
 // chamadas do bloco PARALELO atual (nao pode ter PARALELO dentro de PARALELO)
 #define MAX_PAR 50
 char *par_func[MAX_PAR], *par_args[MAX_PAR], *par_saida[MAX_PAR];
@@ -116,9 +119,8 @@ char* gera_paralelo() {
 
 programa:
     INICIO comandos FIM {
-        printf("from runtime.servicos import *\n");
-        printf("from runtime.orqlang_runtime import executar_paralelo\n\n");
-        printf("%s", $2);
+        codigo = texto("from runtime.servicos import *\n"
+                       "from runtime.orqlang_runtime import executar_paralelo\n\n%s", $2);
     }
 ;
 
