@@ -9,9 +9,13 @@ COMO COMPILAR (precisa de flex, bison e gcc)
 
 COMO USAR
 
-O programa recebe o arquivo .orq e escreve o Python na saida padrao:
+O programa recebe o arquivo .orq e o nome do arquivo .py que vai ser gerado:
 
-    ./orqc Testes/teste1.orq > teste1.py
+    ./orqc Testes/teste1.orq teste1.py
+
+Sem o segundo argumento, o Python e escrito na saida padrao:
+
+    ./orqc Testes/teste1.orq
 
 Para executar o .py gerado, a pasta orqlang-kit (a que tem runtime/) precisa
 estar no PYTHONPATH:
@@ -23,8 +27,8 @@ No Windows (PowerShell):
     $env:PYTHONPATH="caminho\para\orqlang-kit"
     python teste1.py
 
-Se tiver erro lexico ou sintatico, a mensagem aparece com a linha do erro, o
-programa retorna 1 e nenhum codigo Python e escrito.
+Se tiver erro lexico ou sintatico, a mensagem aparece com a linha do erro e o
+token, o programa retorna 1 e o arquivo .py nao e criado.
 
 
 GRAMATICA FINAL
@@ -67,8 +71,9 @@ not. NAO fica abaixo das comparacoes: NAO x > 3 e o mesmo que NAO (x > 3).
 
 DECISOES DE TRADUCAO
 
-- Cada regra devolve o trecho de Python como string. O codigo inteiro so e
-  impresso no final, na regra programa, entao se tiver erro nada sai.
+- Cada regra devolve o trecho de Python como string. O codigo inteiro so fica
+  pronto no final, na regra programa, e o main so grava o .py se a analise
+  terminar sem erro.
 - O Python gerado comeca com "from runtime.servicos import *" e importa tambem
   executar_paralelo do runtime auxiliar.
 - VAR x = e vira x = e (serve para criar e para reatribuir).
@@ -128,7 +133,8 @@ LIMITACOES
   recebe (o Python acusa na execucao).
 - A contagem do REPITA nao e verificada: se for negativa o laco nao roda, se
   for decimal o Python da erro.
-- Strings nao aceitam aspas dentro (\") nem quebra de linha.
+- Strings nao aceitam aspas dentro (\") nem quebra de linha. A barra \ e
+  copiada como esta, entao o Python interpreta sequencias como \n e \t.
 - Nomes de variavel que sao palavras do Python (if, class, ...) ou os nomes
   _, _args e _res podem dar problema no codigo gerado.
 - Um PARALELO pode ter no maximo 50 chamadas.
