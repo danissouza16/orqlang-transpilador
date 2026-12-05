@@ -54,7 +54,13 @@ STRING       \"[^\"\n]*\"
 {DIGITO}+                 { yylval.str = strdup(yytext); return NUM; }
 {STRING}                  { yylval.str = strdup(yytext); return STRING; }
 \"[^\"\n]*                { fprintf(stderr, "Erro lexico na linha %d: string nao fechada\n", yylineno); exit(1); }
-{ID}                      { yylval.str = strdup(yytext); return ID; }
+{ID}                      {
+                              if (strncmp(yytext, "__orq_", 6) == 0) {
+                                  fprintf(stderr, "Erro lexico na linha %d: identificador '%s' usa o prefixo reservado __orq_\n", yylineno, yytext);
+                                  exit(1);
+                              }
+                              yylval.str = strdup(yytext); return ID;
+                          }
 
 .                         { fprintf(stderr, "Erro lexico na linha %d: caractere invalido '%s'\n", yylineno, yytext); exit(1); }
 

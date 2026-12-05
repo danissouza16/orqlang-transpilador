@@ -47,6 +47,11 @@ char* indenta(char *bloco) {
 // codigo Python do programa inteiro (so e preenchido se nao houver erro)
 char *codigo = NULL;
 
+// nomes internos do codigo gerado comecam com __orq_ (prefixo reservado:
+// o lexer rejeita identificadores do usuario com esse prefixo, entao nao ha
+// colisao). Cada REPITA ganha a sua propria variavel de controle.
+int num_repita = 0;
+
 // chamadas do bloco PARALELO atual (nao pode ter PARALELO dentro de PARALELO)
 #define MAX_PAR 50
 char *par_func[MAX_PAR], *par_args[MAX_PAR], *par_saida[MAX_PAR];
@@ -86,15 +91,15 @@ char* gera_paralelo() {
         }
     }
     // os argumentos sao avaliados antes de comecar a execucao paralela
-    char *res = strdup("_args = [");
+    char *res = strdup("__orq_args = [");
     for (int i = 0; i < par_n; i++)
         res = texto("%s%s(%s%s)", res, i ? ", " : "", par_args[i], par_args[i][0] ? "," : "");
-    res = texto("%s]\n_res = executar_paralelo([\n", res);
+    res = texto("%s]\n__orq_res = executar_paralelo([\n", res);
     for (int i = 0; i < par_n; i++)
-        res = texto("%s    (\"%s\", lambda: %s(*_args[%d])),\n", res, par_saida[i], par_func[i], i);
+        res = texto("%s    (\"%s\", lambda: %s(*__orq_args[%d])),\n", res, par_saida[i], par_func[i], i);
     res = texto("%s])\n", res);
     for (int i = 0; i < par_n; i++)
-        res = texto("%s%s = _res[\"%s\"]\n", res, par_saida[i], par_saida[i]);
+        res = texto("%s%s = __orq_res[\"%s\"]\n", res, par_saida[i], par_saida[i]);
     par_n = 0;
     return res;
 }
@@ -147,7 +152,7 @@ comando:
         $$ = texto("if %s:\n%selse:\n%s", $2, indenta($4), indenta($6));
     }
   | REPITA expr VEZES comandos FIM {
-        $$ = texto("for _ in range(%s):\n%s", $2, indenta($4));
+        $$ = texto("for __orq_i%d in range(%s):\n%s", num_repita++, $2, indenta($4));
     }
   | PARALELO chamadas FIM {
         $$ = gera_paralelo();

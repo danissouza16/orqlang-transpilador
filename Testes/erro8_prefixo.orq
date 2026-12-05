@@ -1,0 +1,4 @@
+INICIO
+VAR __orq_i0 = 1
+IMPRIMIR __orq_i0
+FIM
