@@ -82,9 +82,15 @@ DECISOES DE TRADUCAO
 - IMPRIMIR vira print, VERDADEIRO/FALSO viram True/False.
 - SE vira if/else. Os blocos de dentro passam pela funcao indenta(), que poe 4
   espacos em cada linha, entao blocos aninhados ficam com a indentacao certa.
-- REPITA n VEZES vira "for _ in range(n):". O range(n) e calculado uma vez so,
-  na entrada do laco, entao mudar n dentro do laco nao muda o numero de
-  repeticoes.
+- REPITA n VEZES vira "for __orq_iK in range(n):", com K diferente para cada
+  REPITA do programa. O range(n) e calculado uma vez so, na entrada do laco,
+  entao mudar n dentro do laco nao muda o numero de repeticoes.
+- Nomes internos reservados: todo nome que o gerador cria (as variaveis de
+  controle do REPITA e as auxiliares do PARALELO, __orq_args e __orq_res)
+  comeca com __orq_. O lexer rejeita qualquer identificador do usuario que
+  comece com esse prefixo (erro lexico), entao uma variavel do programa nunca
+  colide com uma variavel do codigo gerado. Por exemplo, VAR _ = 5 seguido de
+  IMPRIMIR _ dentro de um REPITA imprime 5 em todas as voltas.
 - As expressoes sao copiadas com os parenteses que o usuario escreveu. Como a
   precedencia da OrqLang e igual a do Python, o resultado e o mesmo
   (2 + 3 * 4 = 14, (2 + 3) * 4 = 20, 5 / 2 = 2.5).
@@ -92,13 +98,13 @@ DECISOES DE TRADUCAO
   programa confere se nenhuma variavel de saida se repete e se nenhuma chamada
   usa a saida de outra. Depois gera:
 
-      _args = [(10,), (10,)]
-      _res = executar_paralelo([
-          ("a", lambda: consultar_sistema_a(*_args[0])),
-          ("b", lambda: consultar_sistema_b(*_args[1])),
+      __orq_args = [(10,), (10,)]
+      __orq_res = executar_paralelo([
+          ("a", lambda: consultar_sistema_a(*__orq_args[0])),
+          ("b", lambda: consultar_sistema_b(*__orq_args[1])),
       ])
-      a = _res["a"]
-      b = _res["b"]
+      a = __orq_res["a"]
+      b = __orq_res["b"]
 
   Os argumentos sao calculados antes de comecar a execucao paralela. A propria
   gramatica ja impede PARALELO com menos de 2 chamadas, chamada sem -> e
@@ -112,6 +118,8 @@ teste2.orq  expressoes e precedencia
 teste3.orq  SE aninhado e REPITA (inclusive REPITA dentro de REPITA)
 teste4.orq  servico sem retorno e operadores logicos
 teste5.orq  PARALELO (bonus)
+teste6.orq  variavel _ e i usadas dentro de REPITA aninhado (sem colisao com
+            as variaveis de controle do laco)
 As saidas esperadas estao em testeN_saida.txt. Os exemplos da pasta exemplos/
 do kit tambem foram testados e deram as saidas de testes/*.esperado.txt.
 
@@ -123,6 +131,7 @@ erro4_caractere.orq    -> Erro lexico na linha 2: caractere invalido '@'
 erro5_operador.orq     -> Erro de sintaxe na linha 3: unexpected FIM
 erro6_comparacao.orq   -> Erro de sintaxe na linha 2: unexpected MENOR
 erro7_paralelo.orq     -> Erro no PARALELO: a variavel 'resultado' recebe o resultado de mais de uma chamada
+erro8_prefixo.orq      -> Erro lexico na linha 2: identificador '__orq_i0' usa o prefixo reservado __orq_
 
 
 LIMITACOES
@@ -135,6 +144,8 @@ LIMITACOES
   for decimal o Python da erro.
 - Strings nao aceitam aspas dentro (\") nem quebra de linha. A barra \ e
   copiada como esta, entao o Python interpreta sequencias como \n e \t.
-- Nomes de variavel que sao palavras do Python (if, class, ...) ou os nomes
-  _, _args e _res podem dar problema no codigo gerado.
+- Nomes de variavel que sao palavras do Python (if, class, ...) podem dar
+  problema no codigo gerado.
+- Identificadores comecando com __orq_ sao reservados para o codigo gerado e
+  dao erro lexico.
 - Um PARALELO pode ter no maximo 50 chamadas.
